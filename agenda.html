@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Nails — Agendamento Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c8736a;
+    --rose-light: #e8a89f;
+    --rose-pale: #f5e6e4;
+    --cream: #fdf8f5;
+    --nude: #e8d5c8;
+    --brown: #5c3d35;
+    --brown-light: #8a6258;
+    --text: #2d1f1c;
+    --text-muted: #7a6360;
+    --white: #ffffff;
+    --green: #4a7c59;
+    --shadow: 0 4px 24px rgba(92,61,53,0.10);
+    --shadow-lg: 0 12px 40px rgba(92,61,53,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #3d1f1a 0%, #5c3d35 50%, #7a4f45 100%);
+    padding: 56px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,115,106,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,115,106,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,115,106,0.25);
+    border: 1px solid rgba(200,115,106,0.5);
+    color: var(--rose-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-light);
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 300px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .hero-deco {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .hero-deco span {
+    display: block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    opacity: 0.6;
+  }
+
+  .hero-deco span:nth-child(2) { opacity: 1; transform: scale(1.3); }
+
+  /* CONTAINER */
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* HORÁRIOS INFO */
+  .hours-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--nude);
+    padding: 14px 24px;
+    overflow-x: auto;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .hours-strip-inner {
+    display: inline-flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hours-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .hours-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--rose);
+    flex-shrink: 0;
+  }
+
+  /* FORM CARD */
+  .form-wrap {
+    padding: 28px 0 60px;
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .form-header {
+    background: linear-gradient(135deg, var(--rose-pale), #f0ddd9);
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--nude);
+  }
+
+  .form-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+
+  .form-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .form-body {
+    padding: 28px;
+  }
+
+  /* STEPS */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+  }
+
+  .step-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 14px; right: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--nude);
+    z-index: 0;
+  }
+
+  .step-item.active:not(:last-child)::after,
+  .step-item.done:not(:last-child)::after {
+    background: var(--rose);
+  }
+
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--nude);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 6px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+  }
+
+  .step-item.active .step-circle {
+    background: var(--rose);
+    color: var(--white);
+    box-shadow: 0 0 0 4px rgba(200,115,106,0.2);
+  }
+
+  .step-item.done .step-circle {
+    background: var(--brown);
+    color: var(--white);
+  }
+
+  .step-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .step-item.active .step-label { color: var(--rose); font-weight: 500; }
+  .step-item.done .step-label { color: var(--brown); }
+
+  /* FIELD */
+  .field {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 8px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--nude);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%238a6258' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 44px;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--rose);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(200,115,106,0.12);
+  }
+
+  input::placeholder { color: #c4b0ac; }
+
+  /* GRID DATE/TIME */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* HORÁRIOS GRID */
+  .time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .time-btn {
+    padding: 10px 4px;
+    border: 1.5px solid var(--nude);
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s ease;
+  }
+
+  .time-btn:hover {
+    border-color: var(--rose-light);
+    background: var(--rose-pale);
+    color: var(--rose);
+  }
+
+  .time-btn.selected {
+    border-color: var(--rose);
+    background: var(--rose);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(200,115,106,0.35);
+  }
+
+  .time-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 20px 0;
+    grid-column: 1/-1;
+  }
+
+  /* NAVIGATION */
+  .form-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn-back {
+    flex: 1;
+    padding: 14px;
+    border: 1.5px solid var(--nude);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover {
+    border-color: var(--rose-light);
+    color: var(--rose);
+  }
+
+  .btn-primary {
+    flex: 2;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--rose), #b85e55);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(200,115,106,0.4);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(200,115,106,0.5);
+  }
+
+  .btn-primary:active { transform: translateY(0); }
+
+  /* FORM SECTIONS */
+  .form-section { display: none; }
+  .form-section.active { display: block; }
+
+  /* CATEGORY TAG */
+  .proc-category {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 8px;
+    padding-top: 4px;
+  }
+
+  /* CONFIRMATION */
+  .confirm-screen {
+    display: none;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .confirm-screen.active { display: block; }
+
+  .confirm-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 20px rgba(74,124,89,0.2);
+  }
+
+  .confirm-screen h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  .confirm-screen > p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .confirm-card {
+    background: var(--rose-pale);
+    border: 1px solid var(--nude);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .confirm-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(200,115,106,0.15);
+  }
+
+  .confirm-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .confirm-row:first-child { padding-top: 0; }
+
+  .confirm-icon-sm {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .confirm-text strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .confirm-text span {
+    font-size: 15px;
+    color: var(--brown);
+    font-weight: 500;
+  }
+
+  .btn-whatsapp {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #25D366, #1aab52);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+  }
+
+  .btn-new {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid var(--nude);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-new:hover { border-color: var(--rose-light); color: var(--rose); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  footer strong { color: var(--rose); }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-section.active, .confirm-screen.active {
+    animation: fadeIn 0.35s ease forwards;
+  }
+
+  /* ERROR */
+  .error-msg {
+    font-size: 12px;
+    color: #c0392b;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .field.has-error input,
+  .field.has-error select {
+    border-color: #e74c3c;
+  }
+
+  .field.has-error .error-msg { display: block; }
+
+  /* CLOSED DAY */
+  .closed-notice {
+    display: none;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #856404;
+    margin-top: 8px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .closed-notice.show {
+    display: flex;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Agendamento Online ✦</div>
+  <h1>Studio<br><em>Nail's</em></h1>
+  <p>Reserve seu horário com facilidade e receba confirmação pelo WhatsApp</p>
+  <div class="hero-deco">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- HORÁRIOS -->
+<div class="hours-strip">
+  <div class="hours-strip-inner">
+    <div class="hours-item"><span class="hours-dot"></span>Seg–Qui: 13h30–19h</div>
+    <div class="hours-item"><span class="hours-dot"></span>Sex: 13h30–17h</div>
+    <div class="hours-item"><span class="hours-dot"></span>Sáb: 9h–18h</div>
+    <div class="hours-item" style="color:#e74c3c"><span class="hours-dot" style="background:#e74c3c"></span>Dom: Fechado</div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap">
+  <div class="container">
+    <div class="form-card">
+      <div class="form-header">
+        <h2>Faça seu agendamento</h2>
+        <p>Preencha os dados abaixo para reservar seu horário 💅</p>
+      </div>
+
+      <div class="form-body">
+        <!-- STEPS -->
+        <div class="steps" id="steps">
+          <div class="step-item active" id="step-1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Dados</div>
+          </div>
+          <div class="step-item" id="step-2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Serviço</div>
+          </div>
+          <div class="step-item" id="step-3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Horário</div>
+          </div>
+        </div>
+
+        <!-- SEÇÃO 1: DADOS PESSOAIS -->
+        <div class="form-section active" id="section-1">
+          <div class="field" id="field-nome">
+            <label>Nome completo</label>
+            <input type="text" id="nome" placeholder="Seu nome" autocomplete="name">
+            <div class="error-msg">Por favor, informe seu nome.</div>
+          </div>
+          <div class="field" id="field-whatsapp">
+            <label>WhatsApp</label>
+            <input type="tel" id="whatsapp" placeholder="(14) 00000-0000" maxlength="15" autocomplete="tel">
+            <div class="error-msg">Informe um número de WhatsApp válido.</div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-primary" onclick="goToStep(2)">
+              Próximo <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SEÇÃO 2: PROCEDIMENTO -->
+        <div class="form-section" id="section-2">
+          <div class="field" id="field-procedimento">
+            <label>Procedimento</label>
+            <div class="proc-category">Unhas das mãos</div>
+            <select id="procedimento">
+              <option value="">Selecione um serviço</option>
+              <optgroup label="━ Unhas das Mãos ━">
+                <option value="Molde F1">Molde F1</option>
+                <option value="Fibra de Vidro">Fibra de vidro</option>
+                <option value="Híbrido">Híbrido</option>
+                <option value="Gel na Tips">Gel na tips</option>
+                <option value="Postiça Realista">Postiça realista</option>
+                <option value="Blindagem">Blindagem</option>
+                <option value="Esmaltação Tradicional">Esmaltação tradicional</option>
+                <option value="Esmaltação em Gel">Esmaltação em gel</option>
+                <option value="Manicure">Manicure</option>
+                <option value="Manicure Masculina">Manicure masculina</option>
+              </optgroup>
+              <optgroup label="━ Unhas dos Pés ━">
+                <option value="Molde F1 no Pé">Molde F1 no pé</option>
+                <option value="Pedicure">Pedicure</option>
+                <option value="Pedicure em Gel">Pedicure em gel</option>
+                <option value="Pedicure Masculina">Pedicure masculina</option>
+              </optgroup>
+            </select>
+            <div class="error-msg">Por favor, selecione um procedimento.</div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="goToStep(1)">← Voltar</button>
+            <button class="btn-primary" onclick="goToStep(3)">
+              Próximo <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SEÇÃO 3: DATA E HORA -->
+        <div class="form-section" id="section-3">
+          <div class="grid-2">
+            <div class="field" id="field-data">
+              <label>Data</label>
+              <input type="date" id="data" onchange="gerarHorarios()">
+              <div class="error-msg">Selecione uma data.</div>
+            </div>
+            <div class="field">
+              <label>Dia</label>
+              <input type="text" id="dia-semana" readonly placeholder="—" style="background:var(--rose-pale);color:var(--brown);font-weight:500;">
+            </div>
+          </div>
+
+          <div class="closed-notice" id="closed-notice">
+            ⚠️ Domingos não há atendimento. Por favor, escolha outra data.
+          </div>
+
+          <div class="field" id="field-horario" style="margin-top:4px;">
+            <label>Horário disponível</label>
+            <div class="time-grid" id="time-grid">
+              <div class="time-placeholder">Selecione uma data primeiro</div>
+            </div>
+            <div class="error-msg" id="horario-error">Por favor, selecione um horário.</div>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn-back" onclick="goToStep(2)">← Voltar</button>
+            <button class="btn-primary" onclick="confirmarAgendamento()">
+              ✓ Confirmar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIRMAÇÃO -->
+      <div class="confirm-screen" id="confirm-screen">
+        <div class="confirm-icon">✓</div>
+        <h3>Agendamento confirmado!</h3>
+        <p>Clique no botão abaixo para enviar os dados do agendamento à profissional via WhatsApp.</p>
+
+        <div class="confirm-card">
+          <div class="confirm-row">
+            <div class="confirm-icon-sm">👤</div>
+            <div class="confirm-text">
+              <strong>Cliente</strong>
+              <span id="confirm-nome">—</span>
+            </div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon-sm">💅</div>
+            <div class="confirm-text">
+              <strong>Procedimento</strong>
+              <span id="confirm-proc">—</span>
+            </div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon-sm">📅</div>
+            <div class="confirm-text">
+              <strong>Data</strong>
+              <span id="confirm-data">—</span>
+            </div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon-sm">🕐</div>
+            <div class="confirm-text">
+              <strong>Horário</strong>
+              <span id="confirm-hora">—</span>
+            </div>
+          </div>
+        </div>
+
+        <a id="whatsapp-link" class="btn-whatsapp" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.533 5.854L.053 23.5a.5.5 0 0 0 .607.607l5.69-1.493A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.516-5.152-1.41l-.369-.217-3.828 1.004 1.021-3.73-.24-.385A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Enviar pelo WhatsApp
+        </a>
+        <button class="btn-new" onclick="novoAgendamento()">+ Fazer novo agendamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Studio Nail's</strong> · Agendamento Online<br>
+  <span style="opacity:0.6">Desenvolvido com 💅 para sua comodidade</span>
+</footer>
+
+<script>
+  // CONFIG
+  const WHATSAPP_NUMBER = '5514997031062'; // Substitua pelo número real: 55 + DDD + número
+
+  const DIAS_SEMANA = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+
+  const HORARIOS = {
+    1: { start: '13:30', end: '19:00', intervalo: 30 }, // Seg
+    2: { start: '13:30', end: '19:00', intervalo: 30 }, // Ter
+    3: { start: '13:30', end: '19:00', intervalo: 30 }, // Qua
+    4: { start: '13:30', end: '19:00', intervalo: 30 }, // Qui
+    5: { start: '13:30', end: '17:00', intervalo: 30 }, // Sex
+    6: { start: '09:00', end: '18:00', intervalo: 30 }, // Sab
+    0: null  // Dom - fechado
+  };
+
+  let horarioSelecionado = null;
+  let currentStep = 1;
+
+  // Definir data mínima como hoje
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth()+1).padStart(2,'0');
+  const dia = String(hoje.getDate()).padStart(2,'0');
+  document.getElementById('data').min = `${ano}-${mes}-${dia}`;
+
+  // Formatar WhatsApp
+  document.getElementById('whatsapp').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if(v.length > 11) v = v.slice(0,11);
+    if(v.length > 6) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    else if(v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+    else if(v.length > 0) v = `(${v}`;
+    this.value = v;
+  });
+
+  function gerarHorarios() {
+    const dataInput = document.getElementById('data').value;
+    const grid = document.getElementById('time-grid');
+    const diaEl = document.getElementById('dia-semana');
+    const closedNotice = document.getElementById('closed-notice');
+    horarioSelecionado = null;
+
+    if (!dataInput) {
+      grid.innerHTML = '<div class="time-placeholder">Selecione uma data primeiro</div>';
+      diaEl.value = '';
+      return;
+    }
+
+    const [y,m,d] = dataInput.split('-').map(Number);
+    const data = new Date(y, m-1, d);
+    const diaSemana = data.getDay();
+    diaEl.value = DIAS_SEMANA[diaSemana];
+
+    if (diaSemana === 0) {
+      closedNotice.classList.add('show');
+      grid.innerHTML = '<div class="time-placeholder">Fechado aos domingos 🌸</div>';
+      return;
+    }
+
+    closedNotice.classList.remove('show');
+    const config = HORARIOS[diaSemana];
+    const slots = gerarSlots(config.start, config.end, config.intervalo);
+
+    grid.innerHTML = '';
+    slots.forEach(slot => {
+      const btn = document.createElement('button');
+      btn.className = 'time-btn';
+      btn.textContent = slot;
+      btn.onclick = () => selecionarHorario(btn, slot);
+      grid.appendChild(btn);
+    });
+  }
+
+  function gerarSlots(inicio, fim, intervalo) {
+    const slots = [];
+    let [h, m] = inicio.split(':').map(Number);
+    const [fh, fm] = fim.split(':').map(Number);
+    while (h < fh || (h === fh && m < fm)) {
+      slots.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`);
+      m += intervalo;
+      if (m >= 60) { h += Math.floor(m/60); m = m % 60; }
+    }
+    return slots;
+  }
+
+  function selecionarHorario(btn, slot) {
+    document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    horarioSelecionado = slot;
+    document.getElementById('field-horario').classList.remove('has-error');
+  }
+
+  function goToStep(step) {
+    if (step > currentStep && !validarStep(currentStep)) return;
+
+    document.getElementById(`section-${currentStep}`).classList.remove('active');
+    document.getElementById(`step-${currentStep}`).classList.remove('active');
+    document.getElementById(`step-${currentStep}`).classList.add('done');
+
+    if (step < currentStep) {
+      document.getElementById(`step-${currentStep}`).classList.remove('done');
+    }
+
+    currentStep = step;
+    document.getElementById(`section-${step}`).classList.add('active');
+    document.getElementById(`step-${step}`).classList.add('active');
+    document.getElementById(`step-${step}`).classList.remove('done');
+
+    window.scrollTo({top: document.querySelector('.form-card').offsetTop - 20, behavior: 'smooth'});
+  }
+
+  function validarStep(step) {
+    let valido = true;
+
+    if (step === 1) {
+      const nome = document.getElementById('nome').value.trim();
+      const wpp = document.getElementById('whatsapp').value.replace(/\D/g,'');
+      const fieldNome = document.getElementById('field-nome');
+      const fieldWpp = document.getElementById('field-whatsapp');
+
+      fieldNome.classList.toggle('has-error', nome.length < 2);
+      fieldWpp.classList.toggle('has-error', wpp.length < 10);
+
+      if (nome.length < 2 || wpp.length < 10) valido = false;
+    }
+
+    if (step === 2) {
+      const proc = document.getElementById('procedimento').value;
+      const fieldProc = document.getElementById('field-procedimento');
+      fieldProc.classList.toggle('has-error', !proc);
+      if (!proc) valido = false;
+    }
+
+    return valido;
+  }
+
+  function confirmarAgendamento() {
+    const dataVal = document.getElementById('data').value;
+    const fieldData = document.getElementById('field-data');
+
+    fieldData.classList.toggle('has-error', !dataVal);
+
+    const fechado = document.getElementById('closed-notice').classList.contains('show');
+
+    if (!dataVal || fechado) return;
+
+    if (!horarioSelecionado) {
+      document.getElementById('field-horario').classList.add('has-error');
+      document.getElementById('horario-error').style.display = 'block';
+      return;
+    }
+
+    const nome = document.getElementById('nome').value.trim();
+    const proc = document.getElementById('procedimento').value;
+    const [y,m,d] = dataVal.split('-').map(Number);
+    const data = new Date(y, m-1, d);
+    const dataFmt = data.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+    const dataFmtCurto = data.toLocaleDateString('pt-BR');
+
+    document.getElementById('confirm-nome').textContent = nome;
+    document.getElementById('confirm-proc').textContent = proc;
+    document.getElementById('confirm-data').textContent = dataFmt;
+    document.getElementById('confirm-hora').textContent = horarioSelecionado;
+
+    const msg = `Olá! Gostaria de confirmar meu agendamento:\n\n👤 *Nome:* ${nome}\n💅 *Procedimento:* ${proc}\n📅 *Data:* ${dataFmtCurto}\n🕐 *Horário:* ${horarioSelecionado}\n\nAguardo sua confirmação! 🌸`;
+    const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('whatsapp-link').href = link;
+
+    // Esconder form, mostrar confirmação
+    document.getElementById(`section-3`).classList.remove('active');
+    document.querySelector('.steps').style.display = 'none';
+    document.getElementById('confirm-screen').classList.add('active');
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function novoAgendamento() {
+    document.getElementById('confirm-screen').classList.remove('active');
+    document.querySelector('.steps').style.display = 'flex';
+
+    // Reset form
+    document.getElementById('nome').value = '';
+    document.getElementById('whatsapp').value = '';
+    document.getElementById('procedimento').value = '';
+    document.getElementById('data').value = '';
+    document.getElementById('dia-semana').value = '';
+    document.getElementById('time-grid').innerHTML = '<div class="time-placeholder">Selecione uma data primeiro</div>';
+    document.getElementById('closed-notice').classList.remove('show');
+    horarioSelecionado = null;
+
+    ['field-nome','field-whatsapp','field-procedimento','field-data','field-horario'].forEach(id => {
+      document.getElementById(id).classList.remove('has-error');
+    });
+
+    // Reset steps
+    for(let i=1;i<=3;i++) {
+      const s = document.getElementById(`step-${i}`);
+      s.classList.remove('active','done');
+      document.getElementById(`section-${i}`).classList.remove('active');
+    }
+
+    currentStep = 1;
+    document.getElementById('step-1').classList.add('active');
+    document.getElementById('section-1').classList.add('active');
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+</body>
+</html>
